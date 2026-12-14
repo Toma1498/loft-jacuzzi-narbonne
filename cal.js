@@ -25,6 +25,9 @@
   function eur(x) { return new Intl.NumberFormat(C.loc, { style: 'currency', currency: 'EUR' }).format(x); }
   function legal(n, a) { return r2(Math.min(n / a * 0.05, 3) * 1.44 * a); }
   function free(d) { return (d in C.P) && C.P[d] !== null && !BUSY[d] && ts(d) >= today; }
+  function taken(t) { return !!BUSY[iso(t)]; }               // nuit réservée ou bloquée (iCal)
+  function arrOk(d) { return free(d) && !taken(ts(d) - D); }   // la veille doit être libre : jour de ménage
+  function depOk(a, t) { return t > ts(a) && (t - ts(a)) / D >= 2 && nightsOk(a, t) && !taken(t); } // pas de départ le jour d'une arrivée
   function nightsOk(a, t) { // toutes les nuits de a à t-1 sont libres
     for (var x = ts(a); x < t; x += D) if (!free(iso(x))) return false;
     return true;
@@ -47,14 +50,13 @@
     var off = (new Date(first).getUTCDay() + 6) % 7;
     for (var e = 0; e < off; e++) h += '<span class="e0"></span>';
     for (var t = first; mIdx(t) === k; t += D) {
-      var d = iso(t), cls = 'd', ok = free(d), co = false;
-      if (A && !B && t > ts(A) && (t - ts(A)) / D >= 2 && nightsOk(A, t)) co = true;
+      var d = iso(t), cls = 'd', ok = arrOk(d), co = !!(A && !B && depOk(A, t));
       if (!ok && !co) cls += ' x';
       if (!ok && co) cls += ' co';
       if (A && d === A) cls += ' s';
       if (B && d === B) cls += ' e';
       if (A && B && t > ts(A) && t < ts(B)) cls += ' in';
-      var price = ok ? up(C.P[d] * C.M.site) + ' €' : (co ? C.t.dep : '&nbsp;');
+      var price = free(d) && (ok || co) ? up(C.P[d] * C.M.site) + ' €' : (co ? C.t.dep : '&nbsp;');
       h += '<button type="button" class="' + cls + '" data-d="' + d + '"' + (!ok && !co ? ' disabled' : '') +
         ' aria-label="' + fmtD.format(t) + (ok ? ', ' + up(C.P[d] * C.M.site) + ' €' : '') + '"><span class="n">' +
         new Date(t).getUTCDate() + '</span><span class="p">' + price + '</span></button>';
@@ -91,8 +93,8 @@
     if (nav) { view += nav.classList.contains('p') ? -1 : 1; view = Math.max(minM, Math.min(maxM, view)); render(); return; }
     var b = e.target.closest('button.d'); if (!b || b.disabled) return;
     var d = b.getAttribute('data-d'), t = ts(d);
-    if (A && !B && t > ts(A) && (t - ts(A)) / D >= 2 && nightsOk(A, t)) { B = d; pop.hidden = true; }
-    else if (free(d)) { A = d; B = null; }
+    if (A && !B && depOk(A, t)) { B = d; pop.hidden = true; }
+    else if (arrOk(d)) { A = d; B = null; }
     else return;
     kin.value = A || ''; kout.value = B || '';
     render(); calc();
@@ -110,9 +112,10 @@
     for (var k = 0; k < n; k++) {
       var d = iso(t0 + k * D);
       if (!(d in C.P)) { msg.textContent = C.t.na; msg.hidden = false; return; }
-      if (!free(d)) { msg.textContent = C.t.busy; msg.hidden = false; return; }
+      if (!free(d) || (k === 0 && taken(t0 - D))) { msg.textContent = C.t.busy; msg.hidden = false; return; }
       base.push(C.P[d]);
     }
+    if (taken(t1)) { msg.textContent = C.t.busy; msg.hidden = false; return; }
     var ex = C.EX * Math.max(0, ad - 2), dc = n >= 28 ? 0.6 : (n >= 7 ? 0.8 : 1), s = 0, ab = 0, bk = 0, abT = 0, bkT = 0;
     base.forEach(function (p) {
       var ns = up(p * C.M.site * dc) + ex, na = up(p * C.M.airbnb * dc) + ex, nb = up(p * C.M.booking * dc) + ex;
@@ -126,7 +129,7 @@
 
   function init() {
     for (var t = today + 3 * D; t <= lastT; t += D) { // premier mercredi avec 2 nuits libres
-      if (new Date(t).getUTCDay() === 3 && free(iso(t)) && free(iso(t + D))) { A = iso(t); B = iso(t + 2 * D); break; }
+      if (new Date(t).getUTCDay() === 3 && arrOk(iso(t)) && depOk(iso(t), t + 2 * D)) { A = iso(t); B = iso(t + 2 * D); break; }
     }
     if (A) { kin.value = A; kout.value = B; view = mIdx(ts(A)); }
     pop.hidden = true; render(); calc();
