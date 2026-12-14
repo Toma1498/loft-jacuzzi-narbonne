@@ -54,7 +54,7 @@ footer{background:#241A24;color:#A8979F}footer .wide{padding:56px 32px 32px}.seo
 .compare .pillbtn{margin-bottom:20px!important}.kfoot{font-size:14px;line-height:1.5;color:#6B5A55;margin:0!important}
 .lhead{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:48px}.lhead h2{margin:0}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}
-.card{margin:0}.card .ph{aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#CDBFB0}.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card{margin:0}.card .ph{aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#CDBFB0}.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover img{transform:scale(1.03)}
 .card figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:6px;padding-top:20px;border-top:0}
 .cnum{grid-row:span 2;color:#C4683C;font-size:13px;letter-spacing:.2em;padding-top:4px}
