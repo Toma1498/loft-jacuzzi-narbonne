@@ -27,23 +27,29 @@
 <header class="top"><div class="topin mono">
 <nav class="navl"><a href="#jacuzzi">Le jacuzzi</a><a href="#loft">Le loft</a><a href="#avis">Avis</a><a href="#faq">FAQ</a></nav>
 <a class="logo" href="./"><svg width="200" height="66" viewBox="0 0 200 66" role="img" aria-label="Loft Jacuzzi Narbonne"><path d="M15 34 C 13 13, 63 5, 102 6 C 146 7, 190 15, 188 33 C 186 52, 143 60, 99 60 C 54 60, 10 54, 12 36 C 13 28, 25 21, 38 17" fill="none" stroke="#2A2023" stroke-width="1.4" stroke-linecap="round"/><text x="100" y="33" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="22" fill="#2A2023">Loft Jacuzzi</text><text x="100" y="49" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="2.6" fill="#6B5A55">NARBONNE</text></svg></a>
-<div class="right"><span class="langs"><a href="./" hreflang="fr" aria-current="page">FR</a><a href="es/" hreflang="es">ES</a><a href="en/" hreflang="en">EN</a></span><a class="pillbtn dark" href="https://thomasgoncalves.guestybookings.com/fr/properties/6986721b0233dd0015890817">Réserver</a></div>
+<div class="right"><span class="langs"><a href="./" hreflang="fr" aria-current="page">FR</a><a href="es/" hreflang="es">ES</a><a href="en/" hreflang="en">EN</a></span><a class="pillbtn dark" href="#reserver">Réserver</a></div>
 </div></header>
 <main id="main">
 <section class="hero"><div class="hero-txt">
 <p class="mono muted">Narbonne · centre-ville · 4,88/5 sur Airbnb</p>
 <h1>Appartement <em>avec</em> JACUZZI <em>privatif</em> <em>à</em> Narbonne, <em>près des</em> Grands Buffets</h1><svg class="swash" width="300" height="18" viewBox="0 0 300 18" aria-hidden="true"><path d="M4 11 C 60 4, 120 15, 180 8 S 270 6, 296 10" fill="none" stroke="#C4683C" stroke-width="2" stroke-linecap="round"/></svg>
 <p class="sub">Un appartement style loft de 75 m², un bain balnéo rien que pour vous, et les Grands Buffets à dix minutes à pied.</p>
-<a class="pillbtn dark mono" href="https://thomasgoncalves.guestybookings.com/fr/properties/6986721b0233dd0015890817">Voir les disponibilités</a></div>
+<a class="pillbtn dark mono" href="#reserver">Voir les disponibilités</a></div>
 <div class="tri"><img src="img/tri1.jpg" alt="Chambre avec lit double et bain balnéo" width="900" height="1000"><img src="img/tri2.jpg" alt="Chambre en lumière d'ambiance violette" width="900" height="1000"><img src="img/tri3.jpg" alt="Salon et cuisine ouverte" width="900" height="1000"></div>
 </section>
 <section class="pillars"><div class="frame"><div><div class="mono label">01 · Intimité</div><div class="pill"><em>Un</em> JACUZZI <em>dans la chambre,<br>rien que pour</em> VOUS</div></div><div><div class="mono label">02 · Confort</div><div class="pill"><em>Un</em> LOFT <em>de 75 m²,<br>climatisé en</em> ÉTÉ, <em>chauffé en</em> HIVER</div></div><div><div class="mono label">03 · Emplacement</div><div class="pill"><em>Les</em> HALLES <em>à 5 min à pied,<br>les</em> GRANDS BUFFETS <em>à 10</em></div></div></div></section>
 <section id="reserver" class="sand"><div class="narrow">
 <p class="eyebrow">Sans intermédiaire.</p><h2>Réserver <em>en</em> DIRECT</h2>
 <p>Pas de frais de plateforme : le prix est plus bas que sur Airbnb et Booking.</p>
-<div class="compare"><div class="mono muted cap">Exemple pour la même nuit, hors ménage et taxe de séjour</div>
-<div class="row"><span>Booking.com</span><span>128 €</span></div><div class="row"><span>Airbnb</span><span>123 €</span></div><div class="row best"><span>Ce site</span><span>120 €</span></div></div>
-<a class="pillbtn dark mono" href="https://thomasgoncalves.guestybookings.com/fr/properties/6986721b0233dd0015890817">Voir les prix et les dates</a>
+<form class="compare" id="cmp" onsubmit="return false">
+<div class="fields"><label><span class="mono muted">Arrivée</span><input type="date" id="kin" required></label>
+<label><span class="mono muted">Départ</span><input type="date" id="kout" required></label>
+<label><span class="mono muted">Voyageurs</span><select id="kad"><option value="1">1 adultes</option><option value="2" selected>2 adultes</option><option value="3">3 adultes</option><option value="4">4 adultes</option><option value="5">5 adultes</option><option value="6">6 adultes</option></select></label></div>
+<div class="mono muted cap" id="kcap">Total pour votre séjour, ménage et taxe de séjour compris</div>
+<div id="krows"><div class="row"><span>Booking.com</span><span id="kb">—</span></div><div class="row"><span>Airbnb</span><span id="ka">—</span></div><div class="row best"><span>Ce site</span><span id="ks">—</span></div></div>
+<p class="save" id="ksave"></p><p class="kmsg mono" id="kmsg" hidden></p>
+<a class="pillbtn dark mono" id="kbtn" href="https://thomasgoncalves.guestybookings.com/fr/properties/6986721b0233dd0015890817">Réserver ces dates</a>
+<p class="kfoot">Prix Airbnb et Booking calculés à partir de nos tarifs publiés sur ces plateformes. Taxe de séjour : 5 % du prix par personne et par nuit (plafond 3 €), majorée de 44 %, mineurs exonérés. Le montant exact s'affiche avant le paiement.</p></form>
 <p>Paiement sécurisé par carte, échange direct avec Thomas, votre hôte.</p><p>Déjà venus ? <a href="mailto:contact@loft-jacuzzi-narbonne.fr">Écrivez-nous</a> et profitez d'un code de 10 %.</p>
 </div></section>
 <section id="jacuzzi" class="dark"><div class="split">
@@ -51,15 +57,15 @@
 <ul class="mono jl"><li>— Balnéothérapie deux places</li><li>— Éclairage LED d'ambiance</li><li>— Serviettes, gel douche, shampoing inclus</li></ul></div>
 <img src="img/jacuzzi.jpg" alt="Le bain balnéo deux places dans la chambre" loading="lazy" width="1000" height="1250">
 </div></section>
-<section id="loft">
-<div class="bar mono"><div><span><sup>01</sup> Chambre 1</span><span><sup>02</sup> Chambre 2</span><span><sup>03</sup> Le salon</span><span><sup>04</sup> La cuisine</span><span><sup>05</sup> La salle de bain</span><span><sup>06</sup> La loggia</span></div><span>75 m² · 6 voyageurs + bébé · accès PMR</span></div>
-<figure class="band"><img src="img/chambre1.jpg" alt="Chambre 1 avec lit double et bain balnéo" loading="lazy" width="1600" height="760"><div class="shade"></div><figcaption><span class="mono">Chambre 1</span><span class="band-t">LE <em>grand</em> LIT <em>&amp; le</em> BAIN</span></figcaption><span class="num">01</span></figure>
-<figure class="band"><img src="img/chambre2.jpg" alt="Chambre 2 avec lit double" loading="lazy" width="1600" height="760"><div class="shade"></div><figcaption><span class="mono">Chambre 2</span><span class="band-t"><em>Le</em> COCON</span></figcaption><span class="num">02</span><div class="note"><span class="mono">Bon à savoir</span>La chambre 2 n'a pas de fenêtre : elle est un peu sombre, mais très calme pour dormir.</div></figure>
-<figure class="band"><img src="img/salon.jpg" alt="Salon avec canapé-lit double" loading="lazy" width="1600" height="760"><div class="shade"></div><figcaption><span class="mono">Salon</span><span class="band-t"><em>Le</em> SALON <em>&amp; son canapé-lit double</em></span></figcaption><span class="num">03</span></figure>
-<figure class="band"><img src="img/cuisine.jpg" alt="Cuisine équipée" loading="lazy" width="1600" height="760"><div class="shade"></div><figcaption><span class="mono">Cuisine</span><span class="band-t"><em>Tout</em> ÉQUIPÉE</span></figcaption><span class="num">04</span></figure>
-<figure class="band"><img src="img/sdb.jpg" alt="Salle de bain avec douche à l'italienne accessible" loading="lazy" width="1600" height="760"><div class="shade"></div><figcaption><span class="mono">Salle de bain</span><span class="band-t"><em>La</em> DOUCHE <em>à l'italienne</em></span></figcaption><span class="num">05</span></figure>
-<figure class="band"><img src="img/loggia.jpg" alt="Loggia lumineuse" loading="lazy" width="1600" height="760"><div class="shade"></div><figcaption><span class="mono">Loggia</span><span class="band-t"><em>Le</em> SOLEIL <em>du matin</em></span></figcaption><span class="num">06</span></figure>
-<ul class="equip"><li class="mono">Wi-Fi · espace de travail</li><li class="mono">Lave-vaisselle · lave-linge · sèche-linge</li><li class="mono">Frigo américain · Nespresso et thé fournis</li><li class="mono">TV · PlayStation 3 · jeux</li><li class="mono">Équipements bébé</li><li class="mono">Linge et serviettes fournis</li><li class="mono">Gel douche et shampoing inclus</li><li class="mono">Parking gratuit dans la rue</li><li class="mono">Navette gratuite de la ville juste à côté</li></ul>
+<section id="loft"><div class="wide">
+<div class="lhead"><div><p class="eyebrow">Pièce par pièce.</p><h2><em>Le</em> LOFT</h2></div><span class="mono muted">75 m² · 6 voyageurs + bébé · accès PMR</span></div>
+<div class="cards"><figure class="card"><div class="ph"><img src="img/chambre1.jpg" alt="Chambre 1 avec lit double et bain balnéo" loading="lazy" width="1600" height="760"></div><figcaption><span class="cnum mono">01</span><span class="clab mono">Chambre 1</span><span class="ct">LE <em>grand</em> LIT <em>&amp; le</em> BAIN</span></figcaption></figure>
+<figure class="card"><div class="ph"><img src="img/chambre2.jpg" alt="Chambre 2 avec lit double" loading="lazy" width="1600" height="760"></div><figcaption><span class="cnum mono">02</span><span class="clab mono">Chambre 2</span><span class="ct"><em>Le</em> COCON</span><p class="cnote"><span class="mono">Bon à savoir</span> La chambre 2 n'a pas de fenêtre : elle est un peu sombre, mais très calme pour dormir.</p></figcaption></figure>
+<figure class="card"><div class="ph"><img src="img/salon.jpg" alt="Salon avec canapé-lit double" loading="lazy" width="1600" height="760"></div><figcaption><span class="cnum mono">03</span><span class="clab mono">Salon</span><span class="ct"><em>Le</em> SALON <em>&amp; son canapé-lit double</em></span></figcaption></figure>
+<figure class="card"><div class="ph"><img src="img/cuisine.jpg" alt="Cuisine équipée" loading="lazy" width="1600" height="760"></div><figcaption><span class="cnum mono">04</span><span class="clab mono">Cuisine</span><span class="ct"><em>Tout</em> ÉQUIPÉE</span></figcaption></figure>
+<figure class="card"><div class="ph"><img src="img/sdb.jpg" alt="Salle de bain avec douche à l'italienne accessible" loading="lazy" width="1600" height="760"></div><figcaption><span class="cnum mono">05</span><span class="clab mono">Salle de bain</span><span class="ct"><em>La</em> DOUCHE <em>à l'italienne</em></span></figcaption></figure>
+<figure class="card"><div class="ph"><img src="img/loggia.jpg" alt="Loggia lumineuse" loading="lazy" width="1600" height="760"></div><figcaption><span class="cnum mono">06</span><span class="clab mono">Loggia</span><span class="ct"><em>Le</em> SOLEIL <em>du matin</em></span></figcaption></figure>
+</div><ul class="equip"><li class="mono">Wi-Fi · espace de travail</li><li class="mono">Lave-vaisselle · lave-linge · sèche-linge</li><li class="mono">Frigo américain · Nespresso et thé fournis</li><li class="mono">TV · PlayStation 3 · jeux</li><li class="mono">Équipements bébé</li><li class="mono">Linge et serviettes fournis</li><li class="mono">Gel douche et shampoing inclus</li><li class="mono">Parking gratuit dans la rue</li><li class="mono">Navette gratuite de la ville juste à côté</li></ul></div>
 </section>
 <section class="sand"><div class="wide">
 <p class="eyebrow">Une nuit, un week-end, une occasion.</p><h2>Idéal pour…</h2><div class="g4"><div class="ideal"><div class="mono">01</div><h3><em>Un week-end</em> EN AMOUREUX</h3><p>Jacuzzi, grand lit et clim : la love room sans le côté hôtel.</p></div><div class="ideal"><div class="mono">02</div><h3><em>Une soirée aux</em> GRANDS BUFFETS</h3><p>Dix minutes à pied.</p></div><div class="ideal"><div class="mono">03</div><h3><em>Un</em> ANNIVERSAIRE</h3><p>Un cadre à part pour une occasion qui l'est aussi.</p></div><div class="ideal"><div class="mono">04</div><h3><em>La</em> FAMILLE <em>ou les</em> AMIS</h3><p>Jusqu'à 6 personnes + bébé, accès PMR.</p></div></div></div></section>
@@ -75,13 +81,38 @@
 </div></section>
 </main>
 <footer><div class="wide"><p class="seo">Loft Jacuzzi Narbonne : un appartement avec jacuzzi privatif en plein centre de Narbonne, à dix minutes à pied des Grands Buffets. Une love room de 75 m² pour un week-end en amoureux, un anniversaire ou un séjour en famille, à 15 minutes des plages de Gruissan.</p>
-<div class="fbar mono"><span>Loft Jacuzzi Narbonne · centre-ville de Narbonne</span><span><a href="#faq">FAQ</a><a href="https://thomasgoncalves.guestybookings.com/fr/properties/6986721b0233dd0015890817">Réserver</a></span></div></div></footer>
+<div class="fbar mono"><span>Loft Jacuzzi Narbonne · centre-ville de Narbonne</span><span><a href="#faq">FAQ</a><a href="#reserver">Réserver</a></span></div></div></footer>
 <script>
 (function(){var c=document.getElementById('car');if(!c)return;var it=c.children,n=it.length,i=0;
 function per(){return window.innerWidth<820?1:2}
 function show(){var p=per(),pages=Math.ceil(n/p);i=(i%pages+pages)%pages;for(var k=0;k<n;k++)it[k].hidden=!(k>=i*p&&k<i*p+p);document.getElementById('cnt').textContent=(i+1)+' / '+pages}
 document.getElementById('prev').onclick=function(){i--;show()};document.getElementById('next').onclick=function(){i++;show()};
 window.addEventListener('resize',show);show();})();
+(function(){var C={"P": {"2027-01-01": null, "2027-01-02": 120, "2027-01-03": 70, "2027-01-04": 70, "2027-01-05": 70, "2027-01-06": 70, "2027-01-07": 70, "2027-01-08": 95, "2027-01-09": 95, "2027-01-10": 85, "2027-01-11": 85, "2027-01-12": 85, "2027-01-13": 85, "2027-01-14": 85, "2027-01-15": 105, "2027-01-16": 105, "2027-01-17": 85, "2027-01-18": 85, "2027-01-19": 85, "2027-01-20": 85, "2027-01-21": 85, "2027-01-22": 105, "2027-01-23": 105, "2027-01-24": 85, "2027-01-25": 85, "2027-01-26": 85, "2027-01-27": 85, "2027-01-28": 85, "2027-01-29": 105, "2027-01-30": 105, "2027-01-31": 85, "2027-02-01": 85, "2027-02-02": 85, "2027-02-03": 85, "2027-02-04": 85, "2027-02-05": 105, "2027-02-06": 120, "2027-02-07": 100, "2027-02-08": 100, "2027-02-09": 100, "2027-02-10": 100, "2027-02-11": 100, "2027-02-12": 140, "2027-02-13": 140, "2027-02-14": 100, "2027-02-15": 100, "2027-02-16": 100, "2027-02-17": 100, "2027-02-18": 100, "2027-02-19": 120, "2027-02-20": 120, "2027-02-21": 100, "2027-02-22": 100, "2027-02-23": 95, "2027-02-24": 95, "2027-02-25": 95, "2027-02-26": 120, "2027-02-27": 120, "2027-02-28": 95, "2027-03-01": 95, "2027-03-02": 95, "2027-03-03": 95, "2027-03-04": 95, "2027-03-05": 120, "2027-03-06": 120, "2027-03-07": 95, "2027-03-08": 90, "2027-03-09": 90, "2027-03-10": 90, "2027-03-11": 90, "2027-03-12": 125, "2027-03-13": 125, "2027-03-14": 90, "2027-03-15": 90, "2027-03-16": 90, "2027-03-17": 90, "2027-03-18": 90, "2027-03-19": 115, "2027-03-20": 115, "2027-03-21": 90, "2027-03-22": 90, "2027-03-23": 90, "2027-03-24": 90, "2027-03-25": 90, "2027-03-26": 90, "2027-03-27": null, "2027-03-28": null, "2027-03-29": 100, "2027-03-30": 100, "2027-03-31": 100}, "M": {"site": 1.15, "airbnb": 1.23, "booking": 1.28}, "CL": 30, "EX": 9, "CO": "https://thomasgoncalves.guestybookings.com/fr/properties/6986721b0233dd0015890817/checkout", "loc": "fr-FR", "t": {"busy": "Une partie de ces dates est déjà réservée : essayez d'autres dates.", "na": "Pas encore de tarif en ligne pour ces dates : le prix exact s'affiche à l'étape suivante.", "min": "2 nuits minimum.", "save": "Soit {x} de moins que sur Airbnb"}};var $=function(i){return document.getElementById(i)};
+var kin=$('kin'),kout=$('kout'),kad=$('kad');if(!kin)return;
+function r2(x){return Math.round(x*100)/100}
+function eur(x){return new Intl.NumberFormat(C.loc,{style:'currency',currency:'EUR'}).format(x)}
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function ts(v){var p=v.split('-');return Date.UTC(+p[0],p[1]-1,+p[2])}
+var D=86400000,today=Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+kin.min=iso(today);kout.min=iso(today+D);
+function legal(n,a){return r2(Math.min(n/a*0.05,3)*1.44*a)}
+function calc(){var a=kin.value,b=kout.value,ad=+kad.value,msg=$('kmsg'),rows=['kb','ka','ks'];
+ msg.hidden=true;$('ksave').textContent='';rows.forEach(function(r){$(r).textContent='—'});
+ if(!a||!b)return;var t0=ts(a),t1=ts(b),n=Math.round((t1-t0)/D);
+ $('kbtn').href=C.CO+'?minOccupancy='+ad+'&checkIn='+a+'&checkOut='+b+'&adults='+ad;
+ if(n<2){msg.textContent=C.t.min;msg.hidden=false;return}
+ var base=[],na=false,busy=false;for(var k=0;k<n;k++){var d=iso(t0+k*D);if(!(d in C.P))na=true;else if(C.P[d]===null)busy=true;else base.push(C.P[d])}
+ if(busy){msg.textContent=C.t.busy;msg.hidden=false;return}
+ if(na){msg.textContent=C.t.na;msg.hidden=false;return}
+ var ex=C.EX*Math.max(0,ad-2),dc=n>=28?0.6:(n>=7?0.8:1),s=0,ab=0,bk=0,abT=0,bkT=0;base.forEach(function(p){var ns=Math.round(p*C.M.site*dc)+ex,na_=Math.round(p*C.M.airbnb*dc)+ex,nb=Math.round(p*C.M.booking*dc)+ex;s+=ns;ab+=na_;bk+=nb;abT+=legal(na_,ad);bkT+=legal(nb,ad)});
+ var site=r2(s+C.CL+r2(s*0.072)),air=r2(ab+C.CL+abT),boo=r2(bk+C.CL+bkT);
+ $('ks').textContent=eur(site);$('ka').textContent=eur(air);$('kb').textContent=eur(boo);
+ if(air>site)$('ksave').textContent=C.t.save.replace('{x}',eur(r2(air-site)));}
+function first(){var t=today+3*D;for(var i=0;i<120;i++,t+=D){var d=new Date(t);if(d.getUTCDay()!==3)continue;var a=iso(t),b=iso(t+D);if(C.P[a]&&C.P[b])return t}return null}
+var f=first();if(f){kin.value=iso(f);kout.value=iso(f+2*D)}
+kin.addEventListener('change',function(){if(kin.value&&(!kout.value||ts(kout.value)<=ts(kin.value)))kout.value=iso(ts(kin.value)+2*D);calc()});
+kout.addEventListener('change',calc);kad.addEventListener('change',calc);calc();})();
 </script>
 </body>
 </html>
