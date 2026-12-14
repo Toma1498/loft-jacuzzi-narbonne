@@ -100,7 +100,7 @@ function legal(n,a){return r2(Math.min(n/a*0.05,3)*1.44*a)}
 function calc(){var a=kin.value,b=kout.value,ad=+kad.value,msg=$('kmsg'),rows=['kb','ka','ks'];
  msg.hidden=true;$('ksave').textContent='';rows.forEach(function(r){$(r).textContent='—'});
  if(!a||!b)return;var t0=ts(a),t1=ts(b),n=Math.round((t1-t0)/D);
- $('kbtn').href=C.CO+'?minOccupancy='+ad+'&checkIn='+a+'&checkOut='+b+'&adults='+ad;
+ $('kbtn').href=C.CO+'?minOccupancy='+ad+'&checkIn='+a+'&checkOut='+b+'&adults='+ad+'&ljn=1';
  if(n<2){msg.textContent=C.t.min;msg.hidden=false;return}
  var base=[],na=false,busy=false;for(var k=0;k<n;k++){var d=iso(t0+k*D);if(!(d in C.P))na=true;else if(C.P[d]===null)busy=true;else base.push(C.P[d])}
  if(busy){msg.textContent=C.t.busy;msg.hidden=false;return}
