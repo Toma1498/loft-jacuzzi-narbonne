@@ -50,11 +50,11 @@
       var d = iso(t), cls = 'd', ok = free(d), co = false;
       if (A && !B && t > ts(A) && (t - ts(A)) / D >= 2 && nightsOk(A, t)) co = true;
       if (!ok && !co) cls += ' x';
-      if (!ok && co) cls += ' x co';
+      if (!ok && co) cls += ' co';
       if (A && d === A) cls += ' s';
       if (B && d === B) cls += ' e';
       if (A && B && t > ts(A) && t < ts(B)) cls += ' in';
-      var price = ok ? up(C.P[d] * C.M.site) + ' €' : '&nbsp;';
+      var price = ok ? up(C.P[d] * C.M.site) + ' €' : (co ? C.t.dep : '&nbsp;');
       h += '<button type="button" class="' + cls + '" data-d="' + d + '"' + (!ok && !co ? ' disabled' : '') +
         ' aria-label="' + fmtD.format(t) + (ok ? ', ' + up(C.P[d] * C.M.site) + ' €' : '') + '"><span class="n">' +
         new Date(t).getUTCDate() + '</span><span class="p">' + price + '</span></button>';
@@ -69,14 +69,29 @@
     cal.innerHTML = h;
     $('kinl').textContent = A ? fmtD.format(ts(A)) : '—';
     $('koutl').textContent = B ? fmtD.format(ts(B)) : (A ? C.t.out : '—');
+    $('kinb').setAttribute('aria-expanded', !pop.hidden && !(A && !B));
+    $('koutb').setAttribute('aria-expanded', !pop.hidden && !!(A && !B));
   }
+  var pop = $('kpop');
+  function open(mode) {
+    if (mode === 'in') { A = null; B = null; kin.value = ''; kout.value = ''; calc(); }
+    else if (!A) { open('in'); return; }
+    else { B = null; kout.value = ''; calc(); }
+    pop.hidden = false; render();
+  }
+  function close() { pop.hidden = true; render(); }
+  $('kinb').addEventListener('click', function (e) { e.stopPropagation(); open('in'); });
+  $('koutb').addEventListener('click', function (e) { e.stopPropagation(); open('out'); });
+  document.addEventListener('click', function (e) { if (!pop.hidden && document.contains(e.target) && !e.target.closest('.calwrap')) { if (A && !B) { A = null; kin.value = ''; } close(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(); });
 
   cal.addEventListener('click', function (e) {
+    e.stopPropagation();
     var nav = e.target.closest('.nav');
     if (nav) { view += nav.classList.contains('p') ? -1 : 1; view = Math.max(minM, Math.min(maxM, view)); render(); return; }
     var b = e.target.closest('button.d'); if (!b || b.disabled) return;
     var d = b.getAttribute('data-d'), t = ts(d);
-    if (A && !B && t > ts(A) && (t - ts(A)) / D >= 2 && nightsOk(A, t)) { B = d; }
+    if (A && !B && t > ts(A) && (t - ts(A)) / D >= 2 && nightsOk(A, t)) { B = d; pop.hidden = true; }
     else if (free(d)) { A = d; B = null; }
     else return;
     kin.value = A || ''; kout.value = B || '';
@@ -114,7 +129,7 @@
       if (new Date(t).getUTCDay() === 3 && free(iso(t)) && free(iso(t + D))) { A = iso(t); B = iso(t + 2 * D); break; }
     }
     if (A) { kin.value = A; kout.value = B; view = mIdx(ts(A)); }
-    render(); calc();
+    pop.hidden = true; render(); calc();
   }
   fetch(C.busy, { cache: 'no-store' }).then(function (r) { return r.json(); })
     .then(function (j) { (j.nights || []).forEach(function (d) { BUSY[d] = 1; }); })
