@@ -27,7 +27,7 @@ h2{font-size:64px;line-height:1.05;margin-bottom:24px}h2.xl{font-size:72px}h2.ce
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 32px;height:560px}.tri img{width:100%;height:100%;object-fit:cover;border-radius:4px}
 .pillars{padding:96px 32px}.frame{max-width:1240px;margin:0 auto;border:1px solid #D9CDBE;padding:64px 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;text-align:center}
 .label{color:#6B5A55;margin-bottom:16px}.pill{font-size:26px;line-height:1.25}
-.sand{background:#E4D9CB}.narrow{max-width:800px;margin:0 auto;padding:110px 32px}.wide{max-width:1240px;margin:0 auto;padding:110px 32px}
+.lh1{font-weight:300;font-size:64px;line-height:1.04;margin:0 0 24px}.lbtn{background:#EFE7DC;color:#2A2023;margin-top:12px}.lnote{margin-top:28px;font-size:17px;color:#5A4A45}.lnote a{color:#2A2023}.fbar span a+a{margin-left:0}.sand{background:#E4D9CB}.narrow{max-width:800px;margin:0 auto;padding:110px 32px}.wide{max-width:1240px;margin:0 auto;padding:110px 32px}
 .compare{border:1px solid #B9AA98;background:#EFE7DC;padding:32px 36px;margin:28px 0 36px}.compare .cap{margin-bottom:20px}
 .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #D9CDBE;padding:12px 0;font-size:20px}.row.best{border-bottom:0;font-style:italic}
 #reserver .pillbtn{margin-bottom:32px}#reserver p{margin:0 0 12px}
@@ -93,7 +93,7 @@ p.deja{margin-top:26px!important;padding-top:22px;border-top:1px solid #C9BBAA}p
  .hero-txt{padding:40px 20px 28px}.hero-txt h1{font-size:36px}.sub{font-size:18px}
  .tri{grid-template-columns:1fr 1fr;height:auto;padding:0 16px}.tri img{aspect-ratio:3/4;height:auto}.tri img:first-child{grid-column:span 2;aspect-ratio:4/3}
  .pillars{padding:56px 16px}.frame,.split,.g4,.equip,.carousel{grid-template-columns:minmax(0,1fr)}.frame{padding:40px 20px}
- h2,h2.xl,h2.center,.ahead h2{font-size:38px}.narrow,.wide,.split{padding:64px 20px}
+ h2,h2.xl,h2.center,.ahead h2,.lh1{font-size:38px}.narrow,.wide,.split{padding:64px 20px}
  .band{height:360px}.band-t{font-size:34px}.band figcaption{left:16px;top:16px;flex-direction:column;gap:6px}.num{right:16px;top:16px}.note{left:16px;right:16px;bottom:16px}
  .equip{padding:40px 20px}.score{text-align:left}
 }
