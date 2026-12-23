@@ -27,7 +27,9 @@
   function free(d) { return (d in C.P) && C.P[d] !== null && !BUSY[d] && ts(d) >= today; }
   function taken(t) { return !!BUSY[iso(t)]; }               // nuit réservée ou bloquée (iCal)
   function arrOk(d) { return free(d) && !taken(ts(d) - D); }   // la veille doit être libre : jour de ménage
-  function depOk(a, t) { return t > ts(a) && (t - ts(a)) / D >= 2 && nightsOk(a, t) && !taken(t); } // pas de départ le jour d'une arrivée
+  // minimum de nuits selon le jour d'arrivée : 1 nuit du dimanche au jeudi en janvier 2027, 2 sinon (même règle que Guesty)
+  function minN(a) { return a >= '2027-01-03' && a <= '2027-01-31' && new Date(ts(a)).getUTCDay() < 5 ? 1 : 2; }
+  function depOk(a, t) { return t > ts(a) && (t - ts(a)) / D >= minN(a) && nightsOk(a, t) && !taken(t); } // pas de départ le jour d'une arrivée
   function nightsOk(a, t) { // toutes les nuits de a à t-1 sont libres
     for (var x = ts(a); x < t; x += D) if (!free(iso(x))) return false;
     return true;
@@ -107,7 +109,7 @@
     if (!a || !b) return;
     var t0 = ts(a), t1 = ts(b), n = Math.round((t1 - t0) / D);
     $('kbtn').href = C.CO + '?minOccupancy=' + ad + '&checkIn=' + a + '&checkOut=' + b + '&adults=' + ad + '&ljn=1';
-    if (n < 2) { msg.textContent = C.t.min; msg.hidden = false; return; }
+    if (n < minN(a)) { msg.textContent = C.t.min; msg.hidden = false; return; }
     var base = [];
     for (var k = 0; k < n; k++) {
       var d = iso(t0 + k * D);
